@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sweet Crumbs — Homemade Cakes & Treats · Chennai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ── Reset & base ── */
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --am:#7B3F00;
+  --aml:#FFF3E0;
+  --amm:#FFB74D;
+  --amd:#3E1F00;
+  --gr:#25D366;
+  --cream:#FFFDF7;
+  --text:#2C1A0E;
+  --muted:#7A5C44;
+  --border:rgba(123,63,0,0.13);
+  --card:#FFFFFF;
+  --shadow:0 2px 16px rgba(123,63,0,0.09);
+  --shadow-hover:0 6px 32px rgba(123,63,0,0.16);
+  --radius:14px;
+  --radius-sm:8px;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;}
+
+/* ── Scroll animations ── */
+.fade-up{opacity:0;transform:translateY(28px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.fade-up.visible{opacity:1;transform:translateY(0);}
+.fade-left{opacity:0;transform:translateX(-28px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.fade-left.visible{opacity:1;transform:translateX(0);}
+.stagger > *{opacity:0;transform:translateY(24px);transition:opacity 0.5s ease,transform 0.5s ease;}
+.stagger.visible > *:nth-child(1){opacity:1;transform:none;transition-delay:0.05s;}
+.stagger.visible > *:nth-child(2){opacity:1;transform:none;transition-delay:0.12s;}
+.stagger.visible > *:nth-child(3){opacity:1;transform:none;transition-delay:0.19s;}
+.stagger.visible > *:nth-child(4){opacity:1;transform:none;transition-delay:0.26s;}
+.stagger.visible > *:nth-child(5){opacity:1;transform:none;transition-delay:0.33s;}
+.stagger.visible > *:nth-child(6){opacity:1;transform:none;transition-delay:0.40s;}
+.stagger.visible > *:nth-child(7){opacity:1;transform:none;transition-delay:0.47s;}
+.stagger.visible > *:nth-child(8){opacity:1;transform:none;transition-delay:0.54s;}
+.stagger.visible > *:nth-child(9){opacity:1;transform:none;transition-delay:0.61s;}
+
+/* ── Navbar ── */
+nav{position:sticky;top:0;z-index:100;background:rgba(255,253,247,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 5%;}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px;}
+.nav-logo{font-family:'Playfair Display',serif;font-size:22px;font-weight:600;color:var(--am);text-decoration:none;white-space:nowrap;}
+.nav-logo span{font-size:20px;margin-right:6px;}
+.nav-links{display:flex;gap:4px;}
+.nav-links a{font-size:14px;color:var(--muted);text-decoration:none;font-weight:500;padding:6px 12px;border-radius:50px;transition:background 0.2s,color 0.2s;cursor:pointer;}
+.nav-links a:hover{background:var(--aml);color:var(--am);}
+.nav-wa{display:inline-flex;align-items:center;gap:7px;background:var(--gr);color:#fff;font-size:14px;font-weight:600;padding:9px 18px;border-radius:50px;text-decoration:none;border:none;cursor:pointer;transition:transform 0.15s,box-shadow 0.15s;white-space:nowrap;box-shadow:0 2px 10px rgba(37,211,102,0.3);}
+.nav-wa:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(37,211,102,0.4);}
+
+/* ── Hero ── */
+.hero{min-height:88vh;display:flex;align-items:center;background:linear-gradient(135deg,#FFF8F0 0%,#FFF3E0 60%,#FFE0B2 100%);padding:60px 5% 40px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-80px;right:-80px;width:420px;height:420px;background:radial-gradient(circle,rgba(255,183,77,0.18) 0%,transparent 70%);pointer-events:none;}
+.hero::after{content:'';position:absolute;bottom:-60px;left:-60px;width:300px;height:300px;background:radial-gradient(circle,rgba(123,63,0,0.07) 0%,transparent 70%);pointer-events:none;}
+.hero-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;width:100%;}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--am);font-size:13px;font-weight:600;padding:6px 16px;border-radius:50px;border:1px solid var(--amm);margin-bottom:20px;box-shadow:0 1px 6px rgba(123,63,0,0.08);}
+.hero h1{font-family:'Playfair Display',serif;font-size:52px;font-weight:600;color:var(--amd);line-height:1.2;margin-bottom:18px;}
+.hero h1 em{color:var(--am);font-style:normal;}
+.hero-sub{font-size:17px;color:var(--muted);line-height:1.7;margin-bottom:28px;}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px;}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--am);color:#fff;font-size:15px;font-weight:600;padding:13px 26px;border-radius:50px;text-decoration:none;border:none;cursor:pointer;transition:transform 0.15s,box-shadow 0.15s;box-shadow:0 3px 14px rgba(123,63,0,0.25);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 22px rgba(123,63,0,0.3);}
+.btn-wa-hero{display:inline-flex;align-items:center;gap:8px;background:var(--gr);color:#fff;font-size:15px;font-weight:600;padding:13px 26px;border-radius:50px;text-decoration:none;border:none;cursor:pointer;transition:transform 0.15s,box-shadow 0.15s;box-shadow:0 3px 14px rgba(37,211,102,0.3);}
+.btn-wa-hero:hover{transform:translateY(-2px);box-shadow:0 6px 22px rgba(37,211,102,0.4);}
+.hero-stats{display:flex;gap:28px;flex-wrap:wrap;}
+.hstat-num{font-family:'Playfair Display',serif;font-size:26px;font-weight:600;color:var(--am);}
+.hstat-lbl{font-size:12px;color:var(--muted);margin-top:1px;}
+.hero-img-wrap{position:relative;}
+.hero-main-img{width:100%;max-width:460px;height:420px;object-fit:cover;border-radius:24px;box-shadow:0 12px 40px rgba(123,63,0,0.18);display:block;}
+.hero-float{position:absolute;background:#fff;border-radius:14px;padding:10px 14px;box-shadow:0 4px 20px rgba(0,0,0,0.12);font-size:13px;font-weight:500;color:var(--text);display:flex;align-items:center;gap:8px;animation:float 3s ease-in-out infinite;}
+.hero-float.f1{top:24px;right:-16px;animation-delay:0s;}
+.hero-float.f2{bottom:60px;left:-20px;animation-delay:1.5s;}
+.hero-float .dot{width:8px;height:8px;border-radius:50%;background:#4CAF50;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+
+/* ── Sections ── */
+.section{padding:80px 5%;}
+.section-inner{max-width:1100px;margin:0 auto;}
+.section-header{text-align:center;margin-bottom:48px;}
+.section-header h2{font-family:'Playfair Display',serif;font-size:38px;font-weight:600;color:var(--amd);margin-bottom:10px;}
+.section-header p{font-size:16px;color:var(--muted);line-height:1.6;}
+.section-header .pill{display:inline-block;background:var(--aml);color:var(--am);font-size:12px;font-weight:600;padding:4px 14px;border-radius:50px;border:1px solid var(--amm);margin-bottom:14px;letter-spacing:0.4px;text-transform:uppercase;}
+.bg-warm{background:linear-gradient(180deg,#FFF8F0 0%,#FFF3E0 100%);}
+.bg-white{background:#fff;}
+
+/* ── Menu ── */
+.filter-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:36px;}
+.ftab{font-size:14px;font-weight:500;padding:8px 20px;border-radius:50px;border:1.5px solid var(--border);background:#fff;color:var(--muted);cursor:pointer;transition:all 0.2s;}
+.ftab:hover{border-color:var(--amm);color:var(--am);}
+.ftab.on{background:var(--am);color:#fff;border-color:var(--am);}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;}
+.mc{background:var(--card);border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow);transition:transform 0.2s,box-shadow 0.2s;display:none;}
+.mc.vis{display:block;}
+.mc:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);}
+.mc-img{width:100%;height:180px;object-fit:cover;display:block;}
+.mc-img-placeholder{width:100%;height:180px;display:flex;align-items:center;justify-content:center;font-size:64px;background:linear-gradient(135deg,var(--aml),#FFE0B2);}
+.mc-body{padding:14px 16px;}
+.mc-tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 10px;border-radius:50px;background:var(--aml);color:var(--am);border:1px solid var(--amm);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.3px;}
+.mc-name{font-family:'Playfair Display',serif;font-size:17px;font-weight:600;color:var(--amd);margin-bottom:5px;}
+.mc-desc{font-size:13px;color:var(--muted);line-height:1.55;margin-bottom:12px;}
+.mc-row{display:flex;align-items:center;justify-content:space-between;}
+.mc-price{font-size:18px;font-weight:600;color:var(--am);font-family:'Playfair Display',serif;}
+.mc-btn{font-size:13px;font-weight:600;background:var(--aml);color:var(--am);border:1.5px solid var(--amm);border-radius:50px;padding:6px 16px;cursor:pointer;text-decoration:none;transition:all 0.2s;}
+.mc-btn:hover{background:var(--am);color:#fff;border-color:var(--am);}
+
+/* ── Gallery ── */
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.gi{border-radius:var(--radius);overflow:hidden;position:relative;aspect-ratio:1;cursor:pointer;box-shadow:var(--shadow);}
+.gi img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.4s ease;}
+.gi-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:48px;background:linear-gradient(135deg,var(--aml),#FFE0B2);}
+.gi:hover img,.gi:hover .gi-placeholder{transform:scale(1.07);}
+.gi-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(62,31,0,0.75) 0%,transparent 55%);opacity:0;transition:opacity 0.3s;}
+.gi:hover .gi-overlay{opacity:1;}
+.gi-label{position:absolute;bottom:0;left:0;right:0;padding:10px 12px;color:#fff;font-size:13px;font-weight:600;transform:translateY(8px);opacity:0;transition:all 0.3s;}
+.gi:hover .gi-label{transform:translateY(0);opacity:1;}
+
+/* ── Process ── */
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;position:relative;}
+.pstep{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:28px 22px;text-align:center;position:relative;box-shadow:var(--shadow);}
+.pstep-num{width:44px;height:44px;border-radius:50%;background:var(--am);color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:18px;font-weight:700;font-family:'Playfair Display',serif;}
+.pstep-icon{font-size:28px;margin-bottom:10px;}
+.pstep-t{font-size:16px;font-weight:600;color:var(--amd);margin-bottom:6px;}
+.pstep-s{font-size:13px;color:var(--muted);line-height:1.6;}
+
+/* ── Reviews ── */
+.rev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;}
+.rc{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);}
+.rc-top{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.rc-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--aml),var(--amm));display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:var(--am);flex-shrink:0;}
+.rc-name{font-size:14px;font-weight:600;color:var(--amd);}
+.rc-loc{font-size:12px;color:var(--muted);}
+.rc-stars{color:#F59E0B;font-size:14px;margin-bottom:10px;}
+.rc-text{font-size:14px;color:var(--muted);line-height:1.7;font-style:italic;}
+
+/* ── FAQ ── */
+.faq-list{display:flex;flex-direction:column;gap:10px;max-width:640px;margin:0 auto;}
+.faq-item{background:#fff;border:1px solid var(--border);border-radius:var(--radius-sm);overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,0.04);}
+.faq-q{padding:16px 20px;font-size:15px;font-weight:600;color:var(--amd);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;transition:background 0.2s;}
+.faq-q:hover{background:var(--aml);}
+.faq-icon{font-size:18px;color:var(--am);transition:transform 0.3s;flex-shrink:0;}
+.faq-icon.open{transform:rotate(45deg);}
+.faq-a{padding:0 20px;font-size:14px;color:var(--muted);line-height:1.7;max-height:0;overflow:hidden;transition:max-height 0.35s ease,padding 0.3s;}
+.faq-a.open{max-height:200px;padding:0 20px 16px;}
+
+/* ── CTA / Contact ── */
+.cta-box{background:linear-gradient(135deg,var(--am) 0%,#A0522D 100%);border-radius:24px;padding:56px 40px;text-align:center;color:#fff;max-width:720px;margin:0 auto;position:relative;overflow:hidden;}
+.cta-box::before{content:'';position:absolute;top:-60px;right:-60px;width:240px;height:240px;background:rgba(255,255,255,0.06);border-radius:50%;}
+.cta-box::after{content:'';position:absolute;bottom:-40px;left:-40px;width:180px;height:180px;background:rgba(255,255,255,0.05);border-radius:50%;}
+.cta-title{font-family:'Playfair Display',serif;font-size:36px;font-weight:600;margin-bottom:12px;}
+.cta-sub{font-size:16px;opacity:0.88;margin-bottom:32px;line-height:1.6;}
+.cta-info-row{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin-bottom:32px;}
+.cta-info-item{display:flex;align-items:center;gap:8px;font-size:14px;opacity:0.9;}
+.cta-info-item svg{opacity:0.8;}
+.btn-wa-cta{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--am);font-size:16px;font-weight:700;padding:15px 34px;border-radius:50px;text-decoration:none;border:none;cursor:pointer;transition:transform 0.15s,box-shadow 0.15s;box-shadow:0 4px 20px rgba(0,0,0,0.2);}
+.btn-wa-cta:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,0.25);}
+
+/* ── Footer ── */
+footer{background:var(--amd);color:rgba(255,255,255,0.75);padding:40px 5% 28px;}
+.footer-inner{max-width:1100px;margin:0 auto;}
+.footer-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:24px;margin-bottom:28px;}
+.footer-brand{font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:#fff;margin-bottom:8px;}
+.footer-desc{font-size:13px;line-height:1.6;max-width:240px;}
+.footer-links-col h4{font-size:13px;font-weight:600;color:#fff;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:12px;}
+.footer-links-col a{display:block;font-size:13px;color:rgba(255,255,255,0.65);text-decoration:none;margin-bottom:7px;cursor:pointer;transition:color 0.2s;}
+.footer-links-col a:hover{color:#fff;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.1);padding-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:13px;}
+
+/* ── WhatsApp float btn ── */
+.wa-float{position:fixed;bottom:24px;right:24px;z-index:200;width:56px;height:56px;border-radius:50%;background:var(--gr);color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;box-shadow:0 4px 20px rgba(37,211,102,0.45);animation:pulse 2.5s infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,0.45);}50%{box-shadow:0 4px 28px rgba(37,211,102,0.7),0 0 0 8px rgba(37,211,102,0.1);}}
+
+/* ── Responsive ── */
+@media(max-width:768px){
+  .hero-inner{grid-template-columns:1fr;gap:32px;text-align:center;}
+  .hero h1{font-size:36px;}
+  .hero-img-wrap{order:-1;}
+  .hero-main-img{max-width:100%;height:280px;}
+  .hero-float{display:none;}
+  .hero-stats{justify-content:center;}
+  .gallery-grid{grid-template-columns:repeat(2,1fr);}
+  .nav-links{display:none;}
+  .cta-box{padding:36px 20px;}
+  .cta-title{font-size:26px;}
+  .footer-top{flex-direction:column;}
+  .section-header h2{font-size:28px;}
+}
+</style>
+</head>
+<body>
+
+<!-- Floating WhatsApp -->
+<a class="wa-float" href="https://wa.me/919999999999?text=Hi! I want to order from Sweet Crumbs" target="_blank" title="Order on WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- Navbar -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#"><span>🧁</span>Sweet Crumbs</a>
+    <div class="nav-links">
+      <a onclick="goto('menu-sec')">Menu</a>
+      <a onclick="goto('gallery-sec')">Gallery</a>
+      <a onclick="goto('how-sec')">How to order</a>
+      <a onclick="goto('rev-sec')">Reviews</a>
+      <a onclick="goto('faq-sec')">FAQ</a>
+      <a onclick="goto('contact-sec')">Contact</a>
+    </div>
+    <a class="nav-wa" href="https://wa.me/919999999999?text=Hi! I want to order" target="_blank">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Order now
+    </a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge fade-up">🏠 Homemade &nbsp;·&nbsp; No preservatives &nbsp;·&nbsp; Chennai</div>
+      <h1 class="fade-up">Custom <em>cakes</em> &<br>treats made<br>with love</h1>
+      <p class="hero-sub fade-up">Birthday cakes, wedding cakes, cupcakes & cookies — freshly baked on order and delivered to your door in Chennai.</p>
+      <div class="hero-btns fade-up">
+        <a class="btn-wa-hero" href="https://wa.me/919999999999?text=Hi! I want to place an order" target="_blank">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Order on WhatsApp
+        </a>
+        <button class="btn-primary" onclick="goto('menu-sec')">View our menu →</button>
+      </div>
+      <div class="hero-stats fade-up">
+        <div><div class="hstat-num">500+</div><div class="hstat-lbl">Happy customers</div></div>
+        <div><div class="hstat-num">4.9★</div><div class="hstat-lbl">Average rating</div></div>
+        <div><div class="hstat-num">3 yrs</div><div class="hstat-lbl">Experience</div></div>
+      </div>
+    </div>
+    <div class="hero-img-wrap fade-up">
+      <img class="hero-main-img"
+        src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=900&q=80"
+        alt="Beautiful custom birthday cake by Sweet Crumbs"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+      <div style="display:none;width:100%;max-width:460px;height:420px;align-items:center;justify-content:center;font-size:100px;background:linear-gradient(135deg,#FFF3E0,#FFE0B2);border-radius:24px;">🎂</div>
+      <div class="hero-float f1">
+        <div class="dot"></div> Fresh today
+      </div>
+      <div class="hero-float f2">
+        🚚 Chennai delivery
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Menu -->
+<section class="section bg-white" id="menu-sec">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <div class="pill">Our menu</div>
+      <h2>Baked fresh, made to order</h2>
+      <p>Every item crafted on order — minimum 1 day notice. Eggless options available!</p>
+    </div>
+    <div class="filter-row fade-up">
+      <div class="ftab on" onclick="filterMenu('all',this)">All items</div>
+      <div class="ftab" onclick="filterMenu('cake',this)">🎂 Cakes</div>
+      <div class="ftab" onclick="filterMenu('cupcake',this)">🧁 Cupcakes</div>
+      <div class="ftab" onclick="filterMenu('cookie',this)">🍪 Cookies</div>
+      <div class="ftab" onclick="filterMenu('special',this)">🎁 Special</div>
+    </div>
+    <div class="menu-grid stagger" id="menu-grid">
+
+      <div class="mc vis" data-cat="cake">
+        <img class="mc-img" src="https://images.unsplash.com/photo-1558636508-e0db3814bd1d?w=600&q=80" alt="Birthday cake" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="mc-img-placeholder" style="display:none">🎂</div>
+        <div class="mc-body"><div class="mc-tag">Cake</div><div class="mc-name">Birthday cake</div><div class="mc-desc">Any flavor, fully custom design — fresh cream or fondant finish</div><div class="mc-row"><span class="mc-price">₹800+</span><a class="mc-btn" href="https://wa.me/919999999999?text=I want to order a birthday cake" target="_blank">Order →</a></div></div>
+      </div>
+
+      <div class="mc vis" data-cat="cake">
+        <img class="mc-img" src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=600&q=80" alt="Photo cake" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="mc-img-placeholder" style="display:none">🍰</div>
+        <div class="mc-body"><div class="mc-tag">Cake</div><div class="mc-name">Photo cake</div><div class="mc-desc">Your favourite photo printed on an edible sheet on top of the cake</div><div class="mc-row"><span class="mc-price">₹1,200+</span><a class="mc-btn" href="https://wa.me/919999999999?text=I want a photo cake" target="_blank">Order →</a></div></div>
+      </div>
+
+      <div class="mc vis" data-cat="cake">
+        <img class="mc-img" src="https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?w=600&q=80" alt="Wedding cake" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="mc-img-placeholder" style="display:none">💍</div>
+        <div class="mc-body"><div class="mc-tag">Cake</div><div class="mc-name">Wedding cake</div><div class="mc-desc">Multi-tier elegant cakes with custom floral or fondant designs</div><div class="mc-row"><span class="mc-price">₹3,500+</span><a class="mc-btn" href="https://wa.me/919999999999?text=I want to enquire about a wedding cake" target="_blank">Order →</a></div></div>
+      </div>
+
+      <div class="mc vis" data-cat="cake">
+        <img class="mc-img" src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=600&q=80" alt="Theme cake" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="mc-img-placeholder" style="display:none">🎃</div>
+        <div class="mc-body"><div class="mc-tag">Cake</div><div class="mc-name">Theme cake</div><div class="mc-desc">Cartoon, movie, sport, or any custom theme — we make it happen</div><div class="mc-row"><span class="mc-price">₹1,000+</span><a class="mc-btn" href="https://wa.me/919999999999?text=I want a theme cake" target="_blank">Order →</a></div></div>
+      </div>
+
+      <div class="mc vis" data-cat="cupcake">
+        <img class="mc-img" src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=600&q=80" alt="Cupcakes" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="mc-img-placeholder" style="display:none">🧁</div>
+        <div class="mc-body"><div class="mc-tag">Cupcake</div><div class="mc-name">Cupcakes (box of 6)</div><div class="mc-desc">Chocolate, vanilla, red velvet & strawberry — soft and fluffy</div><div class="mc-row"><span class="mc-price">₹350</span><a class="mc-btn" href="https://wa.me/919999999999?text=I want to order cupcakes" target="_blank">Order →</a></div></div>
+      </div>
+
+      <div class="mc vis" data-cat="cupcake">
+        <img class="mc-img" src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=600&q=80" alt="Choco lava cupcakes" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="mc-img-placeholder" style="display:none">🍫</div>
+        <div class="mc-body"><div class="mc-tag">Cupcake</div><div class="mc-name">Choco lava cupcakes</div><div class="mc-desc">Warm molten chocolate center — best eaten fresh! Box of 4</div><div class="mc-row"><span class="mc-price">₹320</span><a class="mc-btn" href="https://wa.me/919999999999?text=I want choco lava cupcakes" target="_blank">Order →</a></div></div>
+      </div>
+
+      <div class="mc vis" data-cat="cookie">
+        <img class="mc-img" src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=600&q=80" alt="Cookies" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="mc-img-placeholder" style="display:none">🍪</div>
+        <div class="mc-body"><div class="mc-tag">Cookie</div><div class="mc-name">Cookies (box of 12)</div><div class="mc-desc">Choco chip, oatmeal raisin, butter, and almond crunch varieties</div><div class="mc-row"><span class="mc-price">₹280</span><a class="mc-btn" href="https://wa.me/919999999999?text=I want to order cookies" target="_blank">Order →</a></div></div>
+      </div>
+
+      <div class="mc vis" data-cat="special">
+        <img class="mc-img" src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=600&q=80" alt="Brownies" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="mc-img-placeholder" style="display:none">🍫</div>
+        <div class="mc-body"><div class="mc-tag">Special</div><div class="mc-name">Brownies (box of 9)</div><div class="mc-desc">Rich, fudgy dark chocolate brownies — dense and chewy every time</div><div class="mc-row"><span class="mc-price">₹300</span><a class="mc-btn" href="https://wa.me/919999999999?text=I want to order brownies" target="_blank">Order →</a></div></div>
+      </div>
+
+      <div class="mc vis" data-cat="special">
+        <img class="mc-img" src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=600&q=80" alt="Gift hamper" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="mc-img-placeholder" style="display:none">🎁</div>
+        <div class="mc-body"><div class="mc-tag">Special</div><div class="mc-name">Gift hamper</div><div class="mc-desc">Cupcakes + cookies + brownies beautifully gift wrapped for any occasion</div><div class="mc-row"><span class="mc-price">₹600+</span><a class="mc-btn" href="https://wa.me/919999999999?text=I want a gift hamper" target="_blank">Order →</a></div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section class="section bg-warm" id="gallery-sec">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <div class="pill">Gallery</div>
+      <h2>Our creations</h2>
+      <p>Every cake is handcrafted with care — hover to see more</p>
+    </div>
+    <div class="gallery-grid stagger">
+      <div class="gi">
+        <img src="https://images.unsplash.com/photo-1562440499-64c9a111f713?w=500&q=80" alt="Custom birthday cake" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="gi-placeholder" style="display:none">🎂</div>
+        <div class="gi-overlay"></div><div class="gi-label">Birthday cake</div>
+      </div>
+      <div class="gi">
+        <img src="https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?w=500&q=80" alt="Cupcakes" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="gi-placeholder" style="display:none">🧁</div>
+        <div class="gi-overlay"></div><div class="gi-label">Cupcakes</div>
+      </div>
+      <div class="gi">
+        <img src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?w=500&q=80" alt="Wedding cake" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="gi-placeholder" style="display:none">💍</div>
+        <div class="gi-overlay"></div><div class="gi-label">Wedding cake</div>
+      </div>
+      <div class="gi">
+        <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=500&q=80" alt="Cookies" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="gi-placeholder" style="display:none">🍪</div>
+        <div class="gi-overlay"></div><div class="gi-label">Cookies</div>
+      </div>
+      <div class="gi">
+        <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=500&q=80" alt="Chocolate cake" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="gi-placeholder" style="display:none">🍫</div>
+        <div class="gi-overlay"></div><div class="gi-label">Chocolate cake</div>
+      </div>
+      <div class="gi">
+        <img src="https://images.unsplash.com/photo-1586985289688-ca3cf47d3e6e?w=500&q=80" alt="Brownies" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="gi-placeholder" style="display:none">🍫</div>
+        <div class="gi-overlay"></div><div class="gi-label">Brownies</div>
+      </div>
+      <div class="gi">
+        <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=500&q=80" alt="Theme cake" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="gi-placeholder" style="display:none">🎃</div>
+        <div class="gi-overlay"></div><div class="gi-label">Theme cake</div>
+      </div>
+      <div class="gi">
+        <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=500&q=80" alt="Gift hamper" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="gi-placeholder" style="display:none">🎁</div>
+        <div class="gi-overlay"></div><div class="gi-label">Gift hamper</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How to order -->
+<section class="section bg-white" id="how-sec">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <div class="pill">How to order</div>
+      <h2>Simple 4-step process</h2>
+      <p>From WhatsApp to your doorstep — we make it easy</p>
+    </div>
+    <div class="steps-grid stagger">
+      <div class="pstep">
+        <div class="pstep-num">1</div>
+        <div class="pstep-icon">💬</div>
+        <div class="pstep-t">WhatsApp us</div>
+        <div class="pstep-s">Tell us your flavor, size, design idea and delivery date</div>
+      </div>
+      <div class="pstep">
+        <div class="pstep-num">2</div>
+        <div class="pstep-icon">💰</div>
+        <div class="pstep-t">Get a quote</div>
+        <div class="pstep-s">We confirm price, design and availability within 2 hours</div>
+      </div>
+      <div class="pstep">
+        <div class="pstep-num">3</div>
+        <div class="pstep-icon">📲</div>
+        <div class="pstep-t">Pay 50% advance</div>
+        <div class="pstep-s">Confirm your order slot with 50% advance payment via UPI</div>
+      </div>
+      <div class="pstep">
+        <div class="pstep-num">4</div>
+        <div class="pstep-icon">🎂</div>
+        <div class="pstep-t">Receive your cake</div>
+        <div class="pstep-s">Fresh delivery in Chennai or pick up directly from us</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section class="section bg-warm" id="rev-sec">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <div class="pill">Reviews</div>
+      <h2>What our customers say</h2>
+      <p>500+ happy customers and counting ⭐</p>
+    </div>
+    <div class="rev-grid stagger">
+      <div class="rc">
+        <div class="rc-top"><div class="rc-avatar">PR</div><div><div class="rc-name">Priya R.</div><div class="rc-loc">Anna Nagar, Chennai</div></div></div>
+        <div class="rc-stars">★★★★★</div>
+        <div class="rc-text">"The birthday cake was absolutely beautiful and tasted amazing. Everyone at the party kept asking where I ordered from!"</div>
+      </div>
+      <div class="rc">
+        <div class="rc-top"><div class="rc-avatar">KM</div><div><div class="rc-name">Karthik M.</div><div class="rc-loc">T. Nagar, Chennai</div></div></div>
+        <div class="rc-stars">★★★★★</div>
+        <div class="rc-text">"Ordered cupcakes for my whole office. Super fresh, perfectly sweet and beautifully packed. Will definitely order again!"</div>
+      </div>
+      <div class="rc">
+        <div class="rc-top"><div class="rc-avatar">DS</div><div><div class="rc-name">Deepa S.</div><div class="rc-loc">Adyar, Chennai</div></div></div>
+        <div class="rc-stars">★★★★★</div>
+        <div class="rc-text">"Best homemade cookies in Chennai without a doubt. Delivery was on time, packaging was lovely. Highly recommend!"</div>
+      </div>
+      <div class="rc">
+        <div class="rc-top"><div class="rc-avatar">RV</div><div><div class="rc-name">Ravi V.</div><div class="rc-loc">Velachery, Chennai</div></div></div>
+        <div class="rc-stars">★★★★★</div>
+        <div class="rc-text">"Got a wedding anniversary cake — the design was perfect and the taste was even better. Thank you Sweet Crumbs!"</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section bg-white" id="faq-sec">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <div class="pill">FAQ</div>
+      <h2>Frequently asked questions</h2>
+      <p>Got a question? We've got answers</p>
+    </div>
+    <div class="faq-list fade-up">
+      <div class="faq-item">
+        <div class="faq-q" onclick="tFaq(this)">How much advance notice do I need? <span class="faq-icon">+</span></div>
+        <div class="faq-a">At least 1 day notice for most items like cupcakes and cookies. For custom cakes, 2–3 days is ideal. For wedding or large event cakes, we recommend placing your order 5–7 days in advance.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="tFaq(this)">Do you deliver outside Chennai? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Currently we deliver within Chennai city limits. For areas outside Chennai, we offer pick-up from our location. Contact us on WhatsApp to discuss your options.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="tFaq(this)">What payment methods do you accept? <span class="faq-icon">+</span></div>
+        <div class="faq-a">We accept all UPI payments including Google Pay, PhonePe, and Paytm. A 50% advance payment is required to confirm your order slot, with the remaining balance due on delivery.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="tFaq(this)">Can I fully customize flavor and design? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Absolutely! Every cake is made to your exact specifications. Share your preferred flavor, color scheme, and a design reference image on WhatsApp and we'll make it happen.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="tFaq(this)">Do you offer eggless options? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Yes! We offer both egg and eggless versions for all our baked goods. Just mention your preference when placing your order and we'll take care of it.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="tFaq(this)">What is your delivery charge? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Delivery charges vary based on your location in Chennai. Typically it's ₹50–₹150 for most areas. We'll confirm the exact charge when you place your order on WhatsApp.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact / CTA -->
+<section class="section bg-warm" id="contact-sec">
+  <div class="section-inner">
+    <div class="cta-box fade-up">
+      <div class="cta-title">Ready to order? 🎂</div>
+      <div class="cta-sub">Send us a WhatsApp message — we reply within 30 minutes and deliver across Chennai!</div>
+      <div class="cta-info-row">
+        <div class="cta-info-item">
+          <svg width="16" height="16" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Chennai, Tamil Nadu
+        </div>
+        <div class="cta-info-item">
+          <svg width="16" height="16" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          Mon–Sat · 9 AM – 7 PM
+        </div>
+        <div class="cta-info-item">
+          <svg width="16" height="16" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          @sweetcrumbs.chennai
+        </div>
+      </div>
+      <a class="btn-wa-cta" href="https://wa.me/919999999999?text=Hi! I want to place an order from Sweet Crumbs" target="_blank">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#7B3F00"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Chat with us on WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">🧁 Sweet Crumbs</div>
+        <div class="footer-desc">Homemade cakes & treats made with love in Chennai. No preservatives, always fresh, always delicious.</div>
+      </div>
+      <div class="footer-links-col">
+        <h4>Quick links</h4>
+        <a onclick="goto('menu-sec')">Menu</a>
+        <a onclick="goto('gallery-sec')">Gallery</a>
+        <a onclick="goto('how-sec')">How to order</a>
+        <a onclick="goto('rev-sec')">Reviews</a>
+      </div>
+      <div class="footer-links-col">
+        <h4>Contact</h4>
+        <a onclick="goto('faq-sec')">FAQ</a>
+        <a href="https://wa.me/919999999999" target="_blank">WhatsApp us</a>
+        <a href="#">Instagram</a>
+        <a onclick="goto('contact-sec')">Get in touch</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Sweet Crumbs · Chennai</span>
+      <span>Made with ❤️ — website by Sahana</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Smooth scroll */
+function goto(id){
+  var el=document.getElementById(id);
+  if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* Menu filter */
+function filterMenu(cat,tab){
+  document.querySelectorAll('.ftab').forEach(function(t){t.classList.remove('on');});
+  tab.classList.add('on');
+  var cards=document.querySelectorAll('.mc');
+  cards.forEach(function(c){
+    var show=cat==='all'||c.dataset.cat===cat;
+    c.classList.toggle('vis',show);
+    c.style.animation=show?'none':'';
+  });
+}
+
+/* FAQ toggle */
+function tFaq(el){
+  var a=el.nextElementSibling;
+  var icon=el.querySelector('.faq-icon');
+  var isOpen=a.classList.contains('open');
+  document.querySelectorAll('.faq-a.open').forEach(function(o){
+    o.classList.remove('open');
+    o.previousElementSibling.querySelector('.faq-icon').classList.remove('open');
+  });
+  if(!isOpen){
+    a.classList.add('open');
+    icon.classList.add('open');
+  }
+}
+
+/* Scroll animations */
+var observer=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+    }
+  });
+},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+
+document.querySelectorAll('.fade-up,.fade-left,.stagger').forEach(function(el){
+  observer.observe(el);
+});
+
+/* Trigger hero animations immediately */
+setTimeout(function(){
+  document.querySelectorAll('.hero .fade-up').forEach(function(el,i){
+    setTimeout(function(){el.classList.add('visible');},i*120);
+  });
+},100);
+</script>
+</body>
+</html>
